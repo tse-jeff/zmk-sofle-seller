@@ -121,6 +121,17 @@
         hold-trigger-on-release;
     };
 
+    // tap = sticky shift for the next letter, hold = ctrl
+    ctrl_sk: ctrl_sk {
+        compatible = "zmk,behavior-hold-tap";
+        label = "CTRL_STICKY_SHIFT";
+        bindings = <&kp>, <&sk>;
+
+        #binding-cells = <2>;
+        flavor = "hold-preferred";
+        tapping-term-ms = <200>;
+    };
+
     capword_lock: capword_lock {
         compatible = "zmk,behavior-tap-dance";
         label = "CAPWORD_LOCK";
@@ -286,7 +297,7 @@
 &kp TAB         &kp Q          &kp W         &kp F           &kp P           &kp B         &mmv MOVE_DOWN   &kp J      &kp L           &kp U           &kp Y     &kp SEMI   &kp BACKSPACE
 &kp GRAVE       &hsl LSHFT A   &hml LALT R   &hml LGUI S     &hsl LCTRL T    &kp G         &mmv MOVE_LEFT   &kp M      &hsr RCTRL N    &hmr RGUI E     &hmr RALT I  &hsr RSHFT O  &kp APOS
 &kp LSHFT       &kp Z          &kp X         &kp C           &kp D           &kp V         &mmv MOVE_RIGHT  &kp K      &kp H           &kp COMMA       &kp DOT   &kp FSLH   &mt RSHIFT ENTER
-&kp C_MUTE      &capword_lock  &gui_caps     &mo_sc          &kp LCTRL       &mo_to 2 2    &mkp MB1         &kp SPACE  &mo_nw 3 4      &kp DELETE      &kp LEFT  &kp RIGHT
+&kp C_MUTE      &capword_lock  &gui_caps     &mo_sc          &ctrl_sk LCTRL LSHFT  &mo_to 2 2    &mkp MB1         &kp SPACE  &mo_nw 3 4      &kp DELETE      &kp LEFT  &kp RIGHT
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;

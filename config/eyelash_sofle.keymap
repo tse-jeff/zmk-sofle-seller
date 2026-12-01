@@ -13,9 +13,9 @@
 
 &mmv_input_listener {
     input-processors = <&zip_xy_scaler 2 1>;
-    turbo {
+    jump {
         layers = <7>;
-        input-processors = <&zip_xy_scaler 4 1>;
+        input-processors = <&zip_xy_scaler 12 1>;  // jump size: raise/lower the 12 to tune
     };
     slow {
         layers = <8>;
@@ -195,6 +195,19 @@
     };
 
     macros {
+        // jump layer: each tap moves the cursor a fixed distance (mmv held for tap-ms)
+        jump: jump {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <150>;
+            bindings =
+                <&macro_param_1to1>,
+                <&macro_tap &mmv MOVE_UP>;
+
+            label = "JUMP";
+        };
+
         SHIFT_MCLK: SHIFT_MCLK {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -329,16 +342,16 @@
             label = "6: game";
         };
 
-        layer_turbo {
+        layer_jump {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans               &trans               &trans                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans               &jump MOVE_UP        &trans                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &jump MOVE_LEFT      &jump MOVE_DOWN      &jump MOVE_RIGHT      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans               &trans               &trans                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans               &trans               &trans                &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
-            label = "7: turbo";
+            label = "7: jump";
         };
 
         layer_slow {

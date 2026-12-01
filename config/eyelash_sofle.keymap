@@ -151,7 +151,7 @@
         };
 
         func {
-            bindings = <&tog 5>;
+            bindings = <&tog 9>;
             key-positions = <60 61>;
         };
 
@@ -249,7 +249,7 @@
 &kp TAB         &kp Q          &kp W         &kp F           &kp P           &kp B         &mmv MOVE_DOWN   &kp J      &kp L           &kp U           &kp Y     &kp SEMI   &kp BACKSPACE
 &kp GRAVE       &hsl LSHFT A   &hml LALT R   &hml LGUI S     &hsl LCTRL T    &kp G         &mmv MOVE_LEFT   &kp M      &hsr RCTRL N    &hmr RGUI E     &hmr RALT I  &hsr RSHFT O  &kp APOS
 &kp LSHFT       &kp Z          &kp X         &kp C           &kp D           &kp V         &mmv MOVE_RIGHT  &kp K      &kp H           &kp COMMA       &kp DOT   &kp FSLH   &mt RSHIFT ENTER
-&kp C_MUTE      &capword_lock  &gui_caps     &kp LEFT_ALT    &kp LCTRL       &mo_to 2 2    &mkp MB1         &kp SPACE  &mo_nw 3 4      &kp DELETE      &kp LEFT  &kp RIGHT
+&kp C_MUTE      &capword_lock  &gui_caps     &mo 5           &kp LCTRL       &mo_to 2 2    &mkp MB1         &kp SPACE  &mo_nw 3 4      &kp DELETE      &kp LEFT  &kp RIGHT
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
@@ -307,17 +307,17 @@
             sensor-bindings = <&scroll_encoder>;
         };
 
-        layer_func {
+        // ctrl shortcuts on qwerty letter positions, win shortcuts on the inner column (qwerty G / B)
+        layer_shortcut {
             bindings = <
-&kp F1  &kp F2  &kp F3       &kp F4                &kp F5             &kp F6        &trans  &kp F7           &kp F8           &kp F9            &kp F10          &kp F11          &kp F12
-&trans  &trans  &trans       &kp C_BRIGHTNESS_INC  &kp C_VOLUME_UP    &trans        &trans  &rgb_ug RGB_TOG  &rgb_ug RGB_BRD  &rgb_ug RGB_BRI   &rgb_ug RGB_EFF  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI
-&trans  &trans  &screenshot  &kp C_BRIGHTNESS_DEC  &kp C_VOLUME_DOWN  &kp C_MUTE    &trans  &trans           &kp C_PREV       &kp C_PLAY_PAUSE  &kp C_NEXT       &rgb_ug RGB_SPD  &rgb_ug RGB_SPI
-&trans  &trans  &kp LC(X)    &kp LC(C)             &kp LC(V)          &trans        &trans  &trans           &rgb_ug RGB_HUD  &rgb_ug RGB_HUI   &trans           &trans           &trans
-&trans  &trans  &trans       &trans                &trans             &trans        &trans  &trans           &trans           &none             &trans           &trans
+&trans  &trans     &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans     &trans
+&trans  &trans     &trans     &trans     &trans     &kp LC(T)    &trans  &trans  &trans  &trans  &trans  &kp LC(P)  &trans
+&trans  &trans     &trans     &trans     &kp LC(F)  &screenshot  &trans  &trans  &trans  &trans  &trans  &trans     &trans
+&trans  &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LG(V)    &trans  &trans  &trans  &trans  &trans  &trans     &trans
+&trans  &trans     &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = "5: func";
-            sensor-bindings = <&scroll_encoder>;
+            display-name = "5: shortcut";
         };
 
         layer_game {
@@ -354,6 +354,19 @@
             >;
 
             label = "8: slow";
+        };
+
+        layer_func {
+            bindings = <
+&kp F1  &kp F2  &kp F3       &kp F4                &kp F5             &kp F6        &trans  &kp F7           &kp F8           &kp F9            &kp F10          &kp F11          &kp F12
+&trans  &trans  &trans       &kp C_BRIGHTNESS_INC  &kp C_VOLUME_UP    &trans        &trans  &rgb_ug RGB_TOG  &rgb_ug RGB_BRD  &rgb_ug RGB_BRI   &rgb_ug RGB_EFF  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI
+&trans  &trans  &trans       &kp C_BRIGHTNESS_DEC  &kp C_VOLUME_DOWN  &kp C_MUTE    &trans  &trans           &kp C_PREV       &kp C_PLAY_PAUSE  &kp C_NEXT       &rgb_ug RGB_SPD  &rgb_ug RGB_SPI
+&trans  &trans  &trans       &trans                &trans             &trans        &trans  &trans           &rgb_ug RGB_HUD  &rgb_ug RGB_HUI   &trans           &trans           &trans
+&trans  &trans  &trans       &trans                &trans             &trans        &trans  &trans           &trans           &none             &trans           &trans
+            >;
+
+            display-name = "9: func";
+            sensor-bindings = <&scroll_encoder>;
         };
     };
 };

@@ -31,11 +31,7 @@
     delay-ms = <0>;                   // 0
 };
 
-&mmv {
-    trigger-period-ms = <16>;
-    time-to-max-speed-ms = <500>;
-    acceleration-exponent = <2>;      // slow start for precise taps, then speeds up
-};
+&mmv { trigger-period-ms = <16>; };
 
 &soft_off { hold-time-ms = <2000>; };
 

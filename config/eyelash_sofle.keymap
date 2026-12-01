@@ -263,7 +263,7 @@
             bindings = <
 &kp ESC         &kp N1         &kp N2        &kp N3          &kp N4          &kp N5        &mmv MOVE_UP     &kp N6     &kp N7          &kp N8          &kp N9    &kp N0     &kp BACKSPACE
 &kp TAB         &kp Q          &kp W         &kp F           &kp P           &kp B         &mmv MOVE_DOWN   &kp J      &kp L           &kp U           &kp Y     &kp SEMI   &kp BACKSPACE
-&kp GRAVE       &hsl LSHFT A   &kp R         &kp S           &hsl LCTRL T    &kp G         &mmv MOVE_LEFT   &kp M      &hsr RCTRL N    &kp E           &kp I     &hsr RSHFT O  &kp APOS
+&kp GRAVE       &hsl LSHFT A   &hml LALT R   &hml LGUI S     &hsl LCTRL T    &kp G         &mmv MOVE_LEFT   &kp M      &hsr RCTRL N    &hmr RGUI E     &hmr RALT I  &hsr RSHFT O  &kp APOS
 &kp LSHFT       &kp Z          &kp X         &kp C           &kp D           &kp V         &mmv MOVE_RIGHT  &kp K      &kp H           &kp COMMA       &kp DOT   &kp FSLH   &mt RSHIFT ENTER
 &kp C_MUTE      &capword_lock  &gui_caps     &kp LEFT_ALT    &ctrl_qw        &mo_to 2 2    &mkp MB1         &kp SPACE  &mo_nw 3 4      &kp DELETE      &kp LEFT  &kp RIGHT
             >;

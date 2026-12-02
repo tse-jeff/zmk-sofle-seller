@@ -362,7 +362,7 @@
 &trans  &trans     &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = "5: shortcut";
+            display-name = "5: short";
         };
 
         layer_game {

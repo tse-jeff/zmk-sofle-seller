@@ -182,7 +182,7 @@
             bindings = <&kp ENTER>;
             key-positions = <59 37>;
             layers = <0 1>;
-            timeout-ms = <80>;
+            timeout-ms = <60>;
             require-prior-idle-ms = <100>;
         };
 

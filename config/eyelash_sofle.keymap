@@ -355,8 +355,8 @@
         // ctrl shortcuts on qwerty letter positions, win shortcuts on the inner column (qwerty G / B)
         layer_shortcut {
             bindings = <
-&trans  &trans     &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans     &trans
-&alt_tab  &trans   &trans     &trans     &trans     &kp LC(T)    &trans  &trans  &trans  &trans  &trans  &kp LC(P)  &trans
+&trans  &trans     &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans     &kp LA(BSPC)
+&alt_tab  &trans   &trans     &trans     &trans     &kp LC(T)    &trans  &trans  &trans  &trans  &trans  &kp LC(P)  &kp LA(BSPC)
 &trans  &trans     &trans     &trans     &kp LC(F)  &screenshot  &trans  &trans  &trans  &trans  &trans  &trans     &trans
 &trans  &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LG(V)    &trans  &trans  &trans  &trans  &trans  &trans     &trans
 &trans  &trans     &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans

@@ -143,6 +143,17 @@
         retro-tap;
     };
 
+    // alt-tab: the first tap presses alt (held until the shortcut thumb is released), later taps
+    // only send tab. ZMK counts every alt press and needs one release per press, so pressing alt
+    // on every tap left it stuck down after the thumb's single release
+    alt_tab: alt_tab {
+        compatible = "zmk,behavior-mod-morph";
+        #binding-cells = <0>;
+        bindings = <&alt_tab_start>, <&kp TAB>;
+        mods = <(MOD_LALT)>;
+        keep-mods = <(MOD_LALT)>;
+    };
+
     // double tap = lock screen, single tap does nothing (avoids accidental locks)
     dbl_lock: dbl_lock {
         compatible = "zmk,behavior-tap-dance";
@@ -223,8 +234,8 @@
             label = "MO_SHORTCUT";
         };
 
-        // alt-tab that keeps alt held so repeated taps cycle windows
-        alt_tab: alt_tab {
+        // first alt-tab tap: press alt and leave it held, then tab
+        alt_tab_start: alt_tab_start {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <0>;

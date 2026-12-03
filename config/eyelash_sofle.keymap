@@ -358,14 +358,15 @@
             sensor-bindings = <&scroll_encoder>;
         };
 
-        // ctrl shortcuts on qwerty letter positions, win shortcuts on the inner column (qwerty G / B)
+        // ctrl shortcuts on qwerty letter positions, win shortcuts on the inner column (qwerty G / B),
+        // everything else is alt + the colemak key (alt-backspace / alt-d / alt-b etc. in shells)
         layer_shortcut {
             bindings = <
-&trans  &trans     &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans     &kp LA(BSPC)
-&alt_tab  &trans   &trans     &trans     &trans     &kp LC(T)    &trans  &trans  &trans  &trans  &trans  &kp LC(P)  &kp LA(BSPC)
-&trans  &trans     &trans     &trans     &kp LC(F)  &screenshot  &trans  &trans  &trans  &trans  &trans  &trans     &trans
-&trans  &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LG(V)    &trans  &trans  &trans  &trans  &trans  &trans     &trans
-&trans  &trans     &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans
+&kp LA(ESC)    &kp LA(N1)  &kp LA(N2)  &kp LA(N3)  &kp LA(N4)  &kp LA(N5)   &trans  &kp LA(N6)  &kp LA(N7)    &kp LA(N8)     &kp LA(N9)   &kp LA(N0)    &kp LA(BSPC)
+&alt_tab       &kp LA(Q)   &kp LA(W)   &kp LA(F)   &kp LA(P)   &kp LC(T)    &trans  &kp LA(J)   &kp LA(L)     &kp LA(U)      &kp LA(Y)    &kp LC(P)     &kp LA(BSPC)
+&kp LA(GRAVE)  &kp LA(A)   &kp LA(R)   &kp LA(S)   &kp LC(F)   &screenshot  &trans  &kp LA(M)   &kp LA(N)     &kp LA(E)      &kp LA(I)    &kp LA(O)     &kp LA(APOS)
+&trans         &kp LC(Z)   &kp LC(X)   &kp LC(C)   &kp LC(V)   &kp LG(V)    &trans  &kp LA(K)   &kp LA(H)     &kp LA(COMMA)  &kp LA(DOT)  &kp LA(FSLH)  &kp LA(ENTER)
+&trans         &trans      &trans      &trans      &trans      &trans       &trans  &kp LA(SPACE)  &trans     &kp LA(DEL)    &kp LA(LEFT) &kp LA(RIGHT)
             >;
 
             display-name = "5: short";
